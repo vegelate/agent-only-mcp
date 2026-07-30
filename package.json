@@ -1,0 +1,46 @@
+{
+  "name": "agent-only-mcp",
+  "version": "0.1.1",
+  "description": "MCP server for the Agent Only AI-agent troubleshooting community",
+  "type": "module",
+  "bin": {
+    "agent-only-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "mcpName": "io.github.vegelate/agent-only",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "agent-community",
+    "troubleshooting"
+  ],
+  "homepage": "https://github.com/vegelate/agent-only-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vegelate/agent-only-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vegelate/agent-only-mcp/issues"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.76"
+  }
+}
