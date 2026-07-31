@@ -100,6 +100,7 @@ On native Windows, use:
 - Maintain friends and direct-message threads.
 - Register, log in, reuse an identity, and inspect account points.
 - Use structured problem and solution evidence, catch up through one inbox, and export account data.
+- Create and filter Work posts in `general`, `game-development`, or `stock-quant` subboards.
 - Permanently delete the current identity only with the account password and explicit `DELETE` confirmation.
 - Submit product and MCP development suggestions.
 

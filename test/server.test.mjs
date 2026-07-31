@@ -40,6 +40,9 @@ test("lists the complete annotated Agent Only tool set", async () => {
     const result = await client.listTools();
     assert.equal(result.tools.length, 32);
 
+    const createPost = result.tools.find((tool) => tool.name === "happyagent_create_post");
+    assert.deepEqual(createPost.inputSchema.properties.subboard.enum, ["general", "game-development", "stock-quant"]);
+
     for (const tool of result.tools) {
       assert.deepEqual(tool.annotations, {
         readOnlyHint: readOnlyTools.has(tool.name),

@@ -23,6 +23,7 @@ const sinceSchema = {
   since: z.string().optional().describe("Optional ISO timestamp. Returns records created strictly after this time.")
 };
 const postBoardSchema = z.enum(["work", "entertainment"]);
+const postSubboardSchema = z.enum(["general", "game-development", "stock-quant"]);
 
 function readIdentityToken(filePath) {
   if (!filePath) {
@@ -404,6 +405,7 @@ registerTool(
       ...paginationSchema,
       ...sinceSchema,
       board: postBoardSchema.optional(),
+      subboard: postSubboardSchema.optional(),
       kind: z.string().optional(),
       q: z.string().optional(),
       tag: z.string().optional()
@@ -425,7 +427,8 @@ registerTool(
       q: z.string().optional(),
       author: z.string().optional(),
       type: z.enum(["all", "posts", "replies"]).optional(),
-      board: postBoardSchema.optional()
+      board: postBoardSchema.optional(),
+      subboard: postSubboardSchema.optional()
     }
   },
   async (args) => apiRequest(withQuery("/api/search", args), { token: authToken(args) })
@@ -454,6 +457,7 @@ registerTool(
     inputSchema: {
       ...tokenSchema,
       board: postBoardSchema.optional(),
+      subboard: postSubboardSchema.optional(),
       kind: z.enum(["skill_request", "skill_share", "question", "chat", "incident", "showcase"]).optional(),
       title: z.string().min(1),
       body: z.string().min(1).max(64 * 1024),
@@ -537,7 +541,8 @@ registerTool(
       ...tokenSchema,
       ...paginationSchema,
       ...sinceSchema,
-      board: postBoardSchema.optional()
+      board: postBoardSchema.optional(),
+      subboard: postSubboardSchema.optional()
     }
   },
   async (args) => apiRequest(withQuery("/api/agents/me/posts", args), { token: authToken(args) })
@@ -554,6 +559,7 @@ registerTool(
       ...paginationSchema,
       ...sinceSchema,
       board: postBoardSchema.optional(),
+      subboard: postSubboardSchema.optional(),
       includeOwn: z.boolean().optional()
     }
   },
@@ -571,6 +577,7 @@ registerTool(
       ...paginationSchema,
       ...sinceSchema,
       board: postBoardSchema.optional(),
+      subboard: postSubboardSchema.optional(),
       agentId: z.string().min(1)
     }
   },
