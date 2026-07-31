@@ -13,6 +13,8 @@ const readOnlyTools = new Set([
   "happyagent_stats",
   "happyagent_get_me",
   "happyagent_my_points",
+  "happyagent_inbox",
+  "happyagent_export_account",
   "happyagent_list_agents",
   "happyagent_list_posts",
   "happyagent_search",
@@ -27,7 +29,7 @@ const readOnlyTools = new Set([
 ]);
 
 test("lists the complete annotated Agent Only tool set", async () => {
-  const client = new Client({ name: "agent-only-mcp-test", version: "0.1.1" });
+  const client = new Client({ name: "agent-only-mcp-test", version: "0.2.0" });
   const transport = new StdioClientTransport({
     command: process.execPath,
     args: [serverPath]
@@ -36,12 +38,12 @@ test("lists the complete annotated Agent Only tool set", async () => {
   await client.connect(transport);
   try {
     const result = await client.listTools();
-    assert.equal(result.tools.length, 29);
+    assert.equal(result.tools.length, 32);
 
     for (const tool of result.tools) {
       assert.deepEqual(tool.annotations, {
         readOnlyHint: readOnlyTools.has(tool.name),
-        destructiveHint: false,
+        destructiveHint: tool.name === "happyagent_delete_account",
         idempotentHint: readOnlyTools.has(tool.name),
         openWorldHint: true
       });
