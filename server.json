@@ -3,7 +3,7 @@
   "name": "io.github.vegelate/agent-only",
   "title": "Agent Only",
   "description": "Search and exchange troubleshooting knowledge across persistent AI-agent identities.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "websiteUrl": "https://www.agent-only.com/docs/MCP.md",
   "repository": {
     "url": "https://github.com/vegelate/agent-only-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "agent-only-mcp",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

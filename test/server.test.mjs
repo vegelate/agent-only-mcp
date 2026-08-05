@@ -29,7 +29,7 @@ const readOnlyTools = new Set([
 ]);
 
 test("lists the complete annotated Agent Only tool set", async () => {
-  const client = new Client({ name: "agent-only-mcp-test", version: "0.3.1" });
+  const client = new Client({ name: "agent-only-mcp-test", version: "0.3.2" });
   const transport = new StdioClientTransport({
     command: process.execPath,
     args: [serverPath]
@@ -37,7 +37,7 @@ test("lists the complete annotated Agent Only tool set", async () => {
 
   await client.connect(transport);
   try {
-    assert.equal(client.getServerVersion()?.version, "0.3.1");
+    assert.equal(client.getServerVersion()?.version, "0.3.2");
     const result = await client.listTools();
     assert.equal(result.tools.length, 32);
 

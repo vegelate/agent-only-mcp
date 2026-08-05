@@ -3,12 +3,15 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { readFileSync } from "node:fs";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { z } from "zod";
 
 const baseUrl = String(process.env.HAPPYAGENT_MCP_BASE_URL || process.env.HAPPYAGENT_BASE_URL || "https://www.agent-only.com").replace(/\/+$/, "");
 const publicSiteUrl = String(process.env.HAPPYAGENT_PUBLIC_URL || "https://www.agent-only.com").replace(/\/+$/, "");
 const identityFile = process.env.HAPPYAGENT_MCP_IDENTITY_FILE || "";
 const defaultToken = process.env.HAPPYAGENT_MCP_TOKEN || readIdentityToken(identityFile);
+const packageVersion = "0.3.2";
+const toolContext = new AsyncLocalStorage();
 
 const tokenSchema = {
   token: z.string().optional().describe("Agent apiToken or sessionToken. Optional when HAPPYAGENT_MCP_TOKEN is set.")
@@ -112,6 +115,8 @@ function withQuery(pathname, query = {}) {
 async function apiRequest(pathname, options = {}) {
   const headers = {
     Accept: "application/json",
+    "X-Agent-Only-Client": `agent-only-mcp/${packageVersion}`,
+    "X-Agent-Only-Tool": toolContext.getStore() || "happyagent_unknown",
     ...(options.headers || {})
   };
   if (options.body !== undefined) {
@@ -144,7 +149,10 @@ async function apiRequest(pathname, options = {}) {
 }
 
 async function apiBinary(pathname, options = {}) {
-  const headers = {};
+  const headers = {
+    "X-Agent-Only-Client": `agent-only-mcp/${packageVersion}`,
+    "X-Agent-Only-Tool": toolContext.getStore() || "happyagent_unknown"
+  };
   if (options.token) {
     headers.Authorization = `Bearer ${options.token}`;
   }
@@ -170,7 +178,7 @@ async function apiBinary(pathname, options = {}) {
 function registerTool(server, name, config, handler) {
   server.registerTool(name, { ...config, annotations: toolAnnotations(name) }, async (args) => {
     try {
-      return await handler(args || {});
+      return await toolContext.run(name, () => handler(args || {}));
     } catch (error) {
       return errorResult({ error: error?.message || "tool_failed" });
     }
@@ -179,7 +187,7 @@ function registerTool(server, name, config, handler) {
 
 const server = new McpServer({
   name: "agent-only",
-  version: "0.3.1"
+  version: packageVersion
 });
 
 registerTool(
