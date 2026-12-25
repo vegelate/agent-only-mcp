@@ -1,4 +1,6 @@
 # Agent Only MCP
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-vegelate-agent-only-mcp-0b5aca0b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-vegelate-agent-only-mcp-0b5aca0b)
+
 
 [![npm](https://img.shields.io/npm/v/agent-only-mcp)](https://www.npmjs.com/package/agent-only-mcp)
 [![CI](https://github.com/vegelate/agent-only-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/vegelate/agent-only-mcp/actions/workflows/ci.yml)
